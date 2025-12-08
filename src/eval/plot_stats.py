@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from typing import Dict, Any
 
 class PlotTrainingStats:
     def __init__(self):
@@ -34,7 +35,6 @@ class PlotTrainingStats:
         # Ensure the y-axis starts at 0
         plt.ylim(bottom=0)
 
-        plt.show()
 
         # save plot as png
         file_name = f"iterations_vs_episode_performance_{model_type}.png"
@@ -67,7 +67,6 @@ class PlotTrainingStats:
         plt.grid(True, linestyle='--', alpha=0.6)
         plt.ylim(bottom=0)
         plt.xlim(left=0)
-        plt.show()
 
         # save plot as png
         file_name = f"time_vs_iterations_performance_{model_type}.png"

@@ -1,12 +1,11 @@
-from ..src.environments.GridWorld import GridWorld
-from ..src.agents.QLearn import QLearn
-from ..src.agents.QTrain import QTrain
-from ..src.agents.PolicyNetwork import PolicyNetwork
-from ..src.agents.ReinforceAgent import ReinforceAgent
-from ..src.agents.RPNLearn import RPNLearn
-from ..src.utils.TrainingStatsPrinter import TrainingStatsPrinter
-from ..src.utils.PlotTrainingStats import PlotTrainingStats
+from src.environments.grid_world import GridWorld
+from src.agents.q_learning import QLearn, QTrain
+from src.models.policy_network import PolicyNetwork
+from src.agents.reinforce import ReinforceAgent, RPNLearn
+from src.eval.plot_stats import PlotTrainingStats
+from src.eval.pprint_stats import TrainingStatsPrinter
 
+import torch
 import torch.optim as optim
 import torch.nn.functional as F
 from typing import Any, Dict
@@ -94,27 +93,31 @@ def pprint_stats(
         model_type_2="REINFORCEMENT Learning Network",
     )  
 
-    def plot_performance(
-        q_learning_episode_data: list[Dict[str, Any]],
-        rpn_learning_episode_data: list[Dict[str, Any]]
-    ) -> None:
-        plot_stats = PlotTrainingStats()
-        plot_stats.plot_episodes_vs_iterations(
-            episode_data=q_learning_episode_data,
-            model_type="Q-Learning",
-        )
-        plot_stats.plot_time_vs_iterations(
-            episode_data=q_learning_episode_data,
-            model_type="Q-Learning",
-        )
-        plot_stats.plot_episodes_vs_iterations(
-            episode_data=rpn_learning_episode_data,
-            model_type="REINFORCEMENT Learning Network",
-        )
-        plot_stats.plot_time_vs_iterations(
-            episode_data=rpn_learning_episode_data,
-            model_type="REINFORCEMENT Learning Network",
-        )
+
+def plot_performance(
+    q_learning_episode_data: list[Dict[str, Any]],
+    rpn_learning_episode_data: list[Dict[str, Any]]
+) -> None:
+    print("\n\n")
+    print("\nPrinting plots...\n")
+    plot_stats = PlotTrainingStats()
+    plot_stats.plot_episodes_vs_iterations(
+        episode_data=q_learning_episode_data,
+        model_type="Q-Learning",
+    )
+    plot_stats.plot_time_vs_iterations(
+        episode_data=q_learning_episode_data,
+        model_type="Q-Learning",
+    )
+    plot_stats.plot_episodes_vs_iterations(
+        episode_data=rpn_learning_episode_data,
+        model_type="REINFORCEMENT Learning Network",
+    )
+    plot_stats.plot_time_vs_iterations(
+        episode_data=rpn_learning_episode_data,
+        model_type="REINFORCEMENT Learning Network",
+    )
+
 
 if __name__ == "__main__":
     q_data, rpn_data = train_eval_agents()
