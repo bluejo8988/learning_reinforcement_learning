@@ -1,0 +1,16 @@
+# Python bytecode files
+__pycache__/
+
+# Compiled files from a specific Python version
+*.pyc
+
+# Virtual environment directory
+venv/
+.venv/
+
+# Matplotlib plots created during execution (if you don't want them committed)
+*.png
+*.jpg
+
+# Directory for generated files (plots, logs, saved models)
+outputs/

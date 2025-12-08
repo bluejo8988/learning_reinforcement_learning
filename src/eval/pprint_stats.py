@@ -1,6 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-from typing import Optional
+from typing import Any, Dict, Optional
 
 class TrainingStatsPrinter:
     def __init__(self):
