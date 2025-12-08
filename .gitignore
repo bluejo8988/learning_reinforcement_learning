@@ -11,3 +11,6 @@ venv/
 # Matplotlib plots created during execution (if you don't want them committed)
 *.png
 *.jpg
+
+# Directory for generated files (plots, logs, saved models)
+outputs/
