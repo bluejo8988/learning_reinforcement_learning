@@ -3,6 +3,7 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 from ..environments.grid_world import GridWorld # Relative import
 
+
 class QLearn:
     def __init__(self, states: int, actions: int):
         self.states = states
@@ -144,10 +145,6 @@ class QTrain:
 
     def get_training_data(self) -> List[Dict[str, Any]]:
         return self.episode_data
-import numpy as np
-import time
-from typing import Any, Dict, List, Optional, Tuple
-from ..environments.grid_world import GridWorld # Relative import
 
 class QLearn:
     def __init__(self, states: int, actions: int):
